@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Thi Kết Thúc Học Phần - Tổng Hợp Thực Hành & Lý Thuyết</title>
+    <style>
+        /* =========================================================================
+           1. CSS CHUNG HỆ THỐNG GIAO DIỆN
+           ========================================================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.7;
+            padding-bottom: 50px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        h1, h2, h3 {
+            color: #0d47a1;
+            margin-bottom: 15px;
+        }
+        h2 {
+            border-left: 4px solid #3498db;
+            padding-left: 12px;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+        h3 {
+            margin: 20px 0 8px 0;
+            font-size: 17px;
+        }
+        hr {
+            margin: 25px 0;
+            border: 0;
+            border-top: 1px solid #ddd;
+        }
+        p, ul, ol {
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            padding-left: 25px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background: #f2f2f2;
+        }
+        pre {
+            background: #eeeeee;
+            padding: 12px;
+            overflow: auto;
+            border-radius: 5px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+            margin-bottom: 15px;
+            border-left: 3px solid #0d47a1;
+        }
+
+        /* Thanh Menu Điều Hướng Tab */
+        .main-nav {
+            background: #2c3e50;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+        .main-nav ul li a {
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 10px 15px;
+            border-radius: 4px;
+            display: block;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .main-nav ul li a:hover, .main-nav ul li a.active {
+            background: #3498db;
+            color: #fff;
+        }
+
+        /* Khối hiển thị nội dung các Tab */
+        .tab-content {
+            display: none; 
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* =========================================================================
+           2. STYLES CHI TIẾT CHO CÁC BÀI TẬP THỰC HÀNH
+           ========================================================================= */
+        /* Bài thực hành 1 */
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+        .search-box:focus { border-color: #3498db; }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .product-item {
+            background: #fafafa;
+            border: 1px solid #eaeaea;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .product-item:hover { transform: translateY(-3px); }
+        .error-text { color: #e74c3c; font-weight: bold; margin-bottom: 15px; }
+
+        /* Bài thực hành 2 */
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+        }
+        .form-group input:focus { border-color: #3498db; }
+        .btn-submit {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 16px;
+        }
+        .btn-submit:hover { background: #2980b9; }
+        .msg-err { color: #e74c3c; font-size: 13px; margin-top: 4px; }
+        .msg-success { color: #2ecc71; font-weight: bold; text-align: center; margin-top: 15px; }
+
+        /* Bài thực hành 3 */
+        .timer-view {
+            font-size: 64px;
+            font-weight: bold;
+            font-family: monospace;
+            background: #34495e;
+            color: #fff;
+            padding: 15px 40px;
+            display: inline-block;
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+        }
+        .urgent {
+            color: #e74c3c;
+            background: #2c1a1a;
+            animation: blinker 1s linear infinite;
+        }
+        @keyframes blinker { 50% { opacity: 0.3; } }
+        
+        /* Modal cảnh báo hết giờ */
+        .modal-overlay {
+            display: none; position: fixed; top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-box { background: white; padding: 30px; border-radius: 8px; text-align: center; }
+
+        /* Trang điểm danh */
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .avatar-box {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #3498db;
+            overflow: hidden;
+        }
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .info-table th, .info-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        .info-table th { background: #f8f9fa; width: 30%; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>BÀI THI KẾT THÚC HỌC PHẦN</h1>
+    <h2 style="border:none; padding:0; color:#555; font-size:22px; margin-bottom: 20px;">MÔN: LẬP TRÌNH WEB</h2>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a onclick="switchTab('trang-chu')" id="nav-trang-chu" class="active">Trang chủ</a></li>
+            <li><a onclick="switchTab('ly-thuyet')" id="nav-ly-thuyet">Phần Lý Thuyết</a></li>
+            <li><a onclick="switchTab('baitap1')" id="nav-baitap1">Bài 1: Tìm kiếm SP</a></li>
+            <li><a onclick="switchTab('baitap2')" id="nav-baitap2">Bài 2: Form Đăng ký</a></li>
+            <li><a onclick="switchTab('dong-ho')" id="nav-dong-ho">Bài 3: Đồng hồ đếm ngược</a></li>
+            <li><a onclick="switchTab('diem-danh')" id="nav-diem-danh">Thông tin Điểm danh</a></li>
+        </ul>
+    </nav>
+
+    <div id="trang-chu" class="tab-content active">
+        <div style="text-align: center; padding: 20px 0;">
+            <h2 style="border:none; font-size: 24px;">Hệ Thống Quản Lý Bài Thi Tích Hợp</h2>
+            <p style="margin: 20px 0; color: #555;">Ứng dụng Single Page Application (SPA) đã gộp toàn bộ nội dung đáp án Lý thuyết theo yêu cầu của bạn cùng với 3 bài tập lập trình thực hành Front-End tương tác vào một giao diện chuyên nghiệp.</p>
+            <p style="font-weight: bold; color: #0d47a1;">💡 Hướng dẫn: Vui lòng click chọn các mục trên Thanh Menu để chuyển đổi xem nội dung.</p>
+        </div>
+    </div>
+
+    <div id="ly-thuyet" class="tab-content">
+        <h2>PHẦN LÝ THUYẾT - LẬP TRÌNH WEB</h2>
+        <hr>
+
+        <h2>Câu 1. So sánh Position Relative và Absolute</h2>
+        <h3>Position: Relative</h3>
+        <p>
+        Position Relative là kiểu định vị mà phần tử vẫn nằm trong luồng bình thường của trang web.
+        Có thể sử dụng top, left, right, bottom để di chuyển nhưng vẫn giữ khoảng trống ban đầu.
+        </p>
+<pre>
+.box{
+position:relative;
+top:20px;
+left:30px;
+}
+</pre>
+
+        <h3>Position: Absolute</h3>
+        <p>
+        Position Absolute đưa phần tử ra khỏi luồng bình thường và định vị theo phần tử cha gần nhất có position:relative.
+        </p>
+<pre>
+.container{
+position:relative;
+}
+
+.box{
+position:absolute;
+top:10px;
+right:10px;
+}
+</pre>
+
+        <h3>So sánh</h3>
+        <table>
+            <tr>
+                <th>Relative</th>
+                <th>Absolute</th>
+            </tr>
+            <tr>
+                <td>Vẫn nằm trong luồng</td>
+                <td>Ra khỏi luồng</td>
+            </tr>
+            <tr>
+                <td>Giữ khoảng trống</td>
+                <td>Không giữ khoảng trống</td>
+            </tr>
+            <tr>
+                <td>Làm mốc cho phần tử con</td>
+                <td>Dùng đặt icon, popup, badge</td>
+            </tr>
+        </table>
+
+        <h3>Responsive Website</h3>
+        <ul>
+            <li>Relative dùng làm khung sản phẩm, card.</li>
+            <li>Absolute dùng đặt nút, icon, nhãn Sale.</li>
+        </ul>
+
+        <h3>Ảnh hưởng khi Deploy</h3>
+        <p>
+        Nếu sử dụng đúng thì website sẽ hiển thị tốt trên máy tính, điện thoại và tablet.
+        Nếu lạm dụng Absolute thì giao diện dễ bị lệch hoặc chồng lên nhau trên các thiết bị khác nhau.
+        </p>
+        <hr>
+
+        <h2>Câu 2. Đăng ký Domain và Hosting</h2>
+        <h3>Quy trình</h3>
+        <ol>
+            <li>Viết website bằng HTML, CSS, JavaScript.</li>
+            <li>Đăng ký Domain.</li>
+            <li>Thuê Hosting.</li>
+            <li>Cấu hình DNS.</li>
+            <li>Upload website lên Hosting.</li>
+            <li>Kiểm tra Website.</li>
+        </ol>
+
+        <h3>Vai trò DNS</h3>
+        <p>
+        DNS giúp chuyển đổi tên miền thành địa chỉ IP của máy chủ để trình duyệt truy cập đúng website.
+        </p>
+
+        <h3>Công cụ Deploy</h3>
+        <ul>
+            <li>GitHub Pages</li>
+            <li>Netlify</li>
+        </ul>
+
+        <h3>Rủi ro bảo mật</h3>
+        <ul>
+            <li>Không bật HTTPS.</li>
+            <li>Cấu hình DNS sai.</li>
+            <li>Lộ API Key hoặc Password.</li>
+            <li>Phân quyền thư mục không đúng.</li>
+        </ul>
+        <p>
+        Kết luận: Website cần cấu hình đúng Domain, Hosting và DNS để hoạt động ổn định và bảo mật.
+        </p>
+        <hr>
+
+        <h2>Câu 3. So sánh let, const và var</h2>
+        <h3>var</h3>
+        <ul>
+            <li>Function Scope.</li>
+            <li>Được khai báo lại.</li>
+            <li>Được gán lại.</li>
+            <li>Hoisting.</li>
+        </ul>
+
+        <h3>let</h3>
+        <ul>
+            <li>Block Scope.</li>
+            <li>Không khai báo lại.</li>
+            <li>Được gán lại.</li>
+            <li>Hoisting nhưng có Temporal Dead Zone.</li>
+        </ul>
+
+        <h3>const</h3>
+        <ul>
+            <li>Block Scope.</li>
+            <li>Không khai báo lại.</li>
+            <li>Không gán lại.</li>
+            <li>Bắt buộc khởi tạo giá trị.</li>
+        </ul>
+
+        <h3>Ví dụ lỗi</h3>
+<pre>
+console.log(name);
+let name="Sang";
+</pre>
+        <p>
+        Lỗi: ReferenceError vì sử dụng biến trước khi khai báo.
+        </p>
+
+        <h3>Debug bằng Chrome DevTools</h3>
+        <ol>
+            <li>Nhấn F12.</li>
+            <li>Mở Console.</li>
+            <li>Xem lỗi.</li>
+            <li>Dùng Sources để đặt Breakpoint.</li>
+            <li>Sửa lỗi.</li>
+        </ol>
+        <hr>
+
+        <h2>Câu 4. Event Delegation</h2>
+        <h3>Khái niệm</h3>
+        <p>
+        Event Delegation là kỹ thuật gắn một Event Listener lên phần tử cha để xử lý sự kiện của các phần tử con thông qua Event Bubbling.
+        </p>
+
+        <h3>Ví dụ HTML</h3>
+<pre>
+&lt;ul id="list"&gt;
+&lt;li&gt;HTML&lt;/li&gt;
+&lt;li&gt;CSS&lt;/li&gt;
+&lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+</pre>
+
+        <h3>Ví dụ JavaScript</h3>
+<pre>
+document.getElementById("list").addEventListener("click",function(event){
+
+if(event.target.tagName==="LI"){
+alert(event.target.innerText);
+}
+
+});
+</pre>
+
+        <h3>Ứng dụng</h3>
+        <ul>
+            <li>Danh sách sản phẩm.</li>
+            <li>To-do List.</li>
+            <li>Danh sách bình luận.</li>
+        </ul>
+
+        <h3>Lợi ích</h3>
+        <ul>
+            <li>Giảm số Event Listener.</li>
+            <li>Tiết kiệm bộ nhớ.</li>
+            <li>Tăng hiệu suất.</li>
+            <li>Dễ bảo trì.</li>
+            <li>Hoạt động tốt với danh sách động.</li>
+        </ul>
+        <p>
+        Kết luận: Event Delegation là kỹ thuật quan trọng giúp tối ưu hiệu suất và đơn giản hóa việc xử lý sự kiện trong JavaScript.
+        </p>
+    </div>
+
+    <div id="baitap1" class="tab-content">
+        <h2>Bài 1: Danh sách sản phẩm &amp; Tìm kiếm bảo mật (Chống XSS)</h2>
+        <div style="margin-top:15px;">
+            <input type="text" id="search-input" class="search-box" placeholder="Nhập tên sản phẩm cần tìm kiếm (ví dụ: iphone, samsung, macbook)...">
+            <p id="search-error" class="error-text"></p>
+            <div id="product-grid" class="product-grid"></div>
+        </div>
+    </div>
+
+    <div id="baitap2" class="tab-content">
+        <h2>Bài 2: Form đăng ký thành viên &amp; Bảo mật LocalStorage</h2>
+        <div style="margin-top:15px;">
+            <form id="register-form" style="max-width: 500px; margin: 0 auto;" novalidate>
+                <div class="form-group">
+                    <label>Họ và tên:</label>
+                    <input type="text" id="username" placeholder="Nhập họ và tên...">
+                    <span class="msg-err" id="err-username"></span>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="email" placeholder="Nhập địa chỉ email...">
+                    <span class="msg-err" id="err-email"></span>
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu:</label>
+                    <input type="password" id="password" placeholder="Nhập mật khẩu an toàn...">
+                    <span class="msg-err" id="err-password"></span>
+                </div>
+                <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px; margin-top: 10px;">
+                    <input type="checkbox" id="terms">
+                    <label for="terms" style="cursor: pointer; margin-bottom: 0;">Đồng ý với các điều khoản hệ thống</label>
+                </div>
+                <span class="msg-err" id="err-terms" style="margin-bottom: 15px;"></span>
+                <button type="submit" class="btn-submit">Đăng ký ngay</button>
+            </form>
+            <p id="success-msg" class="msg-success"></p>
+        </div>
+    </div>
+
+    <div id="dong-ho" class="tab-content">
+        <h2>Bài 3: Đồng hồ kiểm soát đếm ngược thời gian (Tránh rò rỉ bộ nhớ)</h2>
+        <div style="text-align: center; margin: 40px 0;">
+            <div id="timer-display" class="timer-view">10:00</div>
+            <p style="color: #666; font-size: 14px; margin-top: 15px;">Đồng hồ tự động chuyển sang chế độ nhấp nháy đỏ khẩn cấp khi thời gian còn lại dưới 1 phút.</p>
+        </div>
+    </div>
+
+    <div id="diem-danh" class="tab-content">
+        <h2>Thông tin điểm danh học viên &amp; Tích hợp liên kết Deploy</h2>
+        <div class="profile-container" style="margin-top: 20px;">
+            <div class="avatar-box">
+                <img src="https://via.placeholder.com/150" alt="Avatar">
+            </div>
+            <div style="flex: 1; min-width: 280px;">
+                <table class="info-table">
+                    <tr>
+                        <th>Họ và tên sinh viên:</th>
+                        <td><strong>ĐẶNG PHƯỚC SANG</strong> </td>
+                    </tr>
+                    <tr>
+                        <th>Mã số sinh viên (MSSV):</th>
+                        <td>231A010682 </td>
+                    </tr>
+                    <tr>
+                        <th>Lớp học phần:</th>
+                        <td>253INT440701 - Lập trình web</td>
+                    </tr>
+                    <tr>
+                        <th>Link Deploy chính thức:</th>
+                        <td>
+                            <a id="deploy-url" href="#" target="_blank" style="color:#0d47a1; font-weight:bold; word-break: break-all;">Đang đọc URL trang hiện tại...</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="custom-modal" class="modal-overlay">
+    <div class="modal-box">
+        <h3 style="color: #e74c3c; font-size: 22px; margin-bottom: 10px;">Hết giờ làm bài!</h3>
+        <p style="margin-bottom: 20px; color: #555;">Hệ thống đồng hồ đếm ngược kết thúc tiến trình an toàn.</p>
+        <button onclick="closeModal()" style="padding: 8px 25px; background: #2c3e50; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Đóng thông báo</button>
+    </div>
+</div>
+
+<script>
+    // --- CHUYỂN TAB ĐIỀU HƯỚNG SINGLE PAGE ---
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.querySelectorAll('.main-nav ul li a').forEach(nav => {
+            nav.classList.remove('active');
+        });
+        
+        document.getElementById(tabId).classList.add('active');
+        document.getElementById('nav-' + tabId).classList.add('active');
+    }
+
+    // --- BÀI 1: XỬ LÝ TÌM KIẾM SẢN PHẨM ---
+    const productsData = [
+        { id: 1, name: 'iPhone 15 Pro Max' },
+        { id: 2, name: 'Samsung Galaxy S24 Ultra' },
+        { id: 3, name: 'MacBook Pro M3 Max' },
+        { id: 4, name: 'Sony WH-1000XM5 Headphone' },
+        { id: 5, name: 'iPad Pro M4 Ultra Thin' }
+    ];
+
+    const searchInput = document.getElementById('search-input');
+    const productGrid = document.getElementById('product-grid');
+    const searchError = document.getElementById('search-error');
+
+    function renderProducts(items) {
+        productGrid.innerHTML = '';
+        searchError.innerText = '';
+        
+        if (items.length === 0) {
+            searchError.innerText = 'Không tìm thấy kết quả sản phẩm phù hợp!';
+            return;
+        }
+        
+        items.forEach(p => {
+            const block = document.createElement('div');
+            block.className = 'product-item';
+            block.innerHTML = `<h3>${p.name}</h3><p style="color:#666; font-size:13px;">Mã sản phẩm: #00${p.id}</p>`;
+            productGrid.appendChild(block);
+        });
+    }
+
+    function runSearch() {
+        const rawInput = searchInput.value;
+        // Escape HTML chống XSS Injection (Logic an toàn đề cập trong phần lý thuyết Câu 1)
+        const safeInput = rawInput.trim().replace(/[&<>"']/g, function(match) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }[match];
+        });
+
+        const filtered = productsData.filter(item => 
+            item.name.toLowerCase().includes(safeInput.toLowerCase())
+        );
+        renderProducts(filtered);
+    }
+
+    // Kỹ thuật tối ưu hóa Debounce
+    function debounce(func, delay) {
+        let timeout;
+        return function(...args) {
+            if (timeout) clearTimeout(timeout);
+            timeout = setTimeout(() => func.apply(this, args), delay);
+        };
+    }
+
+    searchInput.addEventListener('input', debounce(runSearch, 300));
+    renderProducts(productsData); // Khởi chạy render danh sách ban đầu
+
+
+    // --- BÀI 2: VALIDATE FORM ĐĂNG KÝ & LOCALSTORAGE ---
+    const regForm = document.getElementById('register-form');
+    const successMsg = document.getElementById('success-msg');
+
+    regForm.addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const terms = document.getElementById('terms').checked;
+        
+        document.querySelectorAll('.msg-err').forEach(el => el.innerText = '');
+        successMsg.innerText = '';
+        
+        let validStatus = true;
+        
+        if (!username) {
+            document.getElementById('err-username').innerText = 'Họ và tên bắt buộc phải nhập.';
+            validStatus = false;
+        }
+        
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            document.getElementById('err-email').innerText = 'Định dạng Email chưa hợp lệ.';
+            validStatus = false;
+        }
+        
+        const passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
+        if (!passwordRegex.test(password)) {
+            document.getElementById('err-password').innerText = 'Mật khẩu phải từ 8 ký tự, chứa cả chữ hoa, chữ thường và số.';
+            validStatus = false;
+        }
+        
+        if (!terms) {
+            document.getElementById('err-terms').innerText = 'Bạn cần đồng ý với các điều khoản hệ thống.';
+            validStatus = false;
+        }
+        
+        if (validStatus) {
+            const userAccount = {
+                username: username,
+                email: email,
+                password: btoa(password) // Mã hóa Base64 bảo vệ an toàn cục bộ plain-text trong LocalStorage
+            };
+            
+            localStorage.setItem('registeredUser', JSON.stringify(userAccount));
+            successMsg.innerText = 'Đăng ký tài khoản thành công! Dữ liệu đã ghi nhận vào LocalStorage.';
+            regForm.reset();
+        }
+    });
+
+
+    // --- BÀI 3: ĐỒNG HỒ ĐẾM NGƯỢC (COUNTDOWN TIMER) ---
+    let timeRemaining = 10 * 60; // 10 phút tính thành đơn vị giây
+    const timerDisplay = document.getElementById('timer-display');
+    const modalView = document.getElementById('custom-modal');
+
+    const countdownTimer = setInterval(function() {
+        let min = Math.floor(timeRemaining / 60);
+        let sec = timeRemaining % 60;
+
+        min = min < 10 ? '0' + min : min;
+        sec = sec < 10 ? '0' + sec : sec;
+        timerDisplay.innerText = `${min}:${sec}`;
+
+        // Chuyển sang màu đỏ nhấp nháy khi thời gian chạy xuống dưới 1 phút (60 giây)
+        if (timeRemaining < 60) {
+            timerDisplay.classList.add('urgent');
+        }
+
+        if (timeRemaining <= 0) {
+            clearInterval(countdownTimer); // Ngắt kết nối để ngăn ngừa hiện tượng Memory Leak
+            modalView.style.display = 'flex'; 
+        } else {
+            timeRemaining--;
+        }
+    }, 1000);
+
+    function closeModal() {
+        modalView.style.display = 'none';
+    }
+
+    // --- TỰ ĐỘNG ĐỒNG BỘ ĐƯỜNG DẪN URL DEPLOY ---
+    document.getElementById('deploy-url').href = window.location.href;
+    document.getElementById('deploy-url').innerText = window.location.href;
+</script>
+
+</body>
+</html>
